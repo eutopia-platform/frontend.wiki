@@ -12,12 +12,14 @@ used in atomic components, e.g. `<Paragraph>` should be transpiled into `<p>`. W
 
 Components that are only meaningful in the context of a certain page should be located in `pages/<pagename>/`.
 
-There are helper classes for atomic and molecular components in `components/sharedScripts/`. They provide common logic, help to debug and enforce style guidelines. The component definition is passed to the helper class as a constructor argument, i.e. `new Atomic({ name: 'Component', types: ['a', 'b', 'c'] })`.
+There are [[helper classes|Component-Helper-Classes]] for atomic and molecular components in `components/sharedScripts/`. They provide common logic, help to debug and enforce style guidelines. The component definition is passed to the helper class as a constructor argument, i.e. `new Atomic({ name: 'Component', types: ['a', 'b', 'c'] })`.
 For an example see [Header class](https://github.com/eutopia-platform/frontend/blob/master/src/components/atomic/Header.vue).
 
 ### Styling
 
-Styles that affect different components (colors, font size, shadows, etc.) are in `components/sharedStyles/`. They are class-agnostic and have to be imported into the component. Any styling inside the components should be specific to that component alone.
+Styles that affect different components (colors, font size, shadows, etc.) are in `components/sharedStyles/`. They are class-agnostic and have to be imported into the component. E.g. `.component { @include colorScheme('neutral'); }` for applying colors.
+
+Any other styling inside the components should be specific to that component alone. Avoid styling components externally whenever possible.
 
 ### Type-Properties
 
