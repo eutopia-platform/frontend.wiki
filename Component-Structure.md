@@ -17,10 +17,10 @@ For an example see [Header class](https://github.com/eutopia-platform/frontend/b
 
 ### Styling
 
-Styles that affect different components (colors, font size, shadows, etc.) are in `components/sharedStyles/`. They are class-agnostic and have to be imported into the component. E.g. `.component { @include colorScheme('neutral'); }` for applying colors.
+The component styles are written in SCSS. Styles that affect multiple components (colors, font size, shadows, etc.) are in `components/sharedStyles/`. They are class-agnostic and have to be imported into the component. E.g. `.component { @include colorScheme('neutral'); }` for applying colors.
 
 Any other styling inside the components should be specific to that component alone. Avoid styling components externally whenever possible.
 
 ### Type-Properties
 
-A component can have multiple types. Those should be defined as boolean properties of the corresponding Vue component. To enforce that only one type-property is passed to the component you can use one of the component helper classes.
+A component can have multiple types. Those should be defined as boolean properties of the corresponding Vue component — opposed to having one String as style property that can take different values. To enforce that only one type-property is passed to the component you can use one of the component helper classes.
