@@ -1,6 +1,6 @@
-# Component Structure
-
 Every component is stored as a [single file component](https://vuejs.org/v2/guide/single-file-components.html) and contains its own markup, logic, and styling. The filename is the name of the component.
+
+### Types of components
 
 **Atomic components** (`components/atomic/`) are the smallest building blocks of the website. They can't be further
 broken down and should not include other components. Any HTML tag that is not a wrapper should only be
@@ -8,14 +8,16 @@ used in atomic components, e.g. `<Paragraph>` should be transpiled into `<p>`. W
 
 **Molecular components** (`components/molecular/`) combine multiple atomic components into a reusable group.
 
+**Pages** (`pages/`) are components that have their own route. Their path inside the pages directory should be the same as their URL path.
+
 Components that are only meaningful in the context of a certain page should be located in `pages/<pagename>/`.
 
 There are helper classes for atomic and molecular components in `components/sharedScripts/`. They provide common logic, help to debug and enforce style guidelines. For an example use case see [Header class](https://github.com/eutopia-platform/frontend/blob/master/src/components/atomic/Header.vue).
 
-#### Styling
+### Styling
 
 Styles that affect different components (colors, font size, shadows, etc.) are in `components/sharedStyles/`. They are class-agnostic and have to be imported into the component. Any styling inside the components should be specific to that component alone.
 
-#### Types
+### Type-Properties
 
 A component can have multiple types. Those should be defined as boolean properties of the corresponding Vue component. To enforce that only one type-property is passed to the component you can use one of the component helper classes.
