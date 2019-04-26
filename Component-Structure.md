@@ -4,7 +4,7 @@ Every component is stored as a [single file component](https://vuejs.org/v2/guid
 
 **Atomic components** (`components/atomic/`) are the smallest building blocks of the website. They can't be further
 broken down and should not include other components. Any HTML tag that is not a wrapper should only be
-used in atomic components, e.g. `<Paragraph>` should be transpiled into `<p>`. Whenever possible an atomic component should be replaced with a semantically equivalent HTML tag.
+used in atomic components. Whenever possible an atomic component should be internally replaced with a semantically equivalent HTML tag, e.g. `<Paragraph>` should be transpiled into `<p>`.
 
 **Molecular components** (`components/molecular/`) combine multiple atomic components into a reusable group.
 
@@ -23,4 +23,4 @@ Any other styling inside the components should be specific to that component alo
 
 ### Type-Properties
 
-A component can have multiple types. Those should be defined as boolean properties of the corresponding Vue component — opposed to having one String as style property that can take different values. To enforce that only one type-property is passed to the component you can use one of the component helper classes.
+A component can have multiple types. Those should be defined as boolean properties of the corresponding Vue component — opposed to having one String as style property that can take different values. This way the type can be specified in the markdown like `<Header primary>`. To enforce that only one type-property is passed to the component, simplify debugging and binding different tags to different types, you can use one of the component helper classes.
